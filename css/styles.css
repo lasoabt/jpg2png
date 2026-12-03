@@ -996,3 +996,7 @@ footer {
     .page-hero h1 { font-size: 1.5rem; }
     .converter { padding: 1.25rem; }
 }
+.sister-sites { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.85; }
+.sister-sites a { color: inherit; }
+.clipzy-tip { margin-top: 1.25rem; padding: 0.75rem 1rem; border-radius: 6px; background: #f1f6ff; border: 1px solid #cfe2ff; color: #333; }
+.clipzy-tip a { color: #007bff; font-weight: 600; }

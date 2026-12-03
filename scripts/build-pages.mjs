@@ -105,6 +105,8 @@ const home = fs.readFileSync('index.html', 'utf8');
 const cookieBlock = home.slice(home.indexOf('<!-- Cookie Consent Banner -->'), home.indexOf('<main>'))
   .replaceAll('href="privacy-policy.html"', 'href="/privacy-policy.html"');
 
+// Links to the sister sites (also in the home page footer)
+const SISTERS = '<p class="sister-sites">More free tools: <a href="https://whatsmytools.org/">WhatsMyTools</a> · <a href="https://unit-converters.org/">Unit converters</a></p>';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const others = (slug) => [{ slug: '', name: 'JPG to PNG' }, ...PAGES].filter((p) => p.slug !== slug);
 const links = (list) => list.map((p) => `<a href="/${p.slug ? p.slug + '/' : ''}">${p.name}</a>`).join('\n                ');
@@ -186,6 +188,7 @@ ${p.quality ? `                <div class="quality-selector">
                 <h3>Done</h3>
                 <div class="results-list" id="resultsList"></div>
                 <button class="download-all-btn" id="downloadAllBtn" hidden>Download all as ZIP</button>
+                <p class="clipzy-tip">Selling something? Turn your product photos into a video ad in minutes with <a href="https://clipzylabs.com/?utm_source=jpg2png&amp;utm_medium=referral&amp;utm_campaign=${p.slug}" target="_blank" rel="noopener">Clipzy</a>.</p>
             </div>
         </section>
 
@@ -215,6 +218,7 @@ ${p.faq.map(([q, a]) => `            <h3>${q}</h3>\n            <p>${a}</p>`).jo
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="/terms-of-service.html">Terms of Service</a>
             </div>
+            ${SISTERS}
         </div>
     </footer>
 
