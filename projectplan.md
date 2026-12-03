@@ -189,3 +189,38 @@ jpg2png/
 - Mobile-friendly design
 - Rich content for search engines
 - Proper meta tag implementation
+---
+
+# Plan: JPG2PNG Pro, a small paid tier (3 Dec 2026) — PARKED: traffic too low; blog articles first
+
+## Why and what we know
+- The site is static on Cloudflare (no server, no accounts). Every conversion runs in the browser, which costs us nothing.
+- No ads show today: the AdSense script loads after consent, but no ad slot is placed on any page. So "no ads" isn't a perk yet.
+- Converter sites convert few visitors to paying (well under 1%), so Pro only earns if traffic grows. Check jpg2png's Analytics (G-9NWDB6NP54) for visitors a month before choosing how much to build.
+
+## What Pro gives (real things people want, all still in the browser)
+- Free stays generous: every format, up to 10 files at a time, 25 MB each.
+- Pro: unlimited files at a time and up to 200 MB each, whole-folder drop, bulk resize and rename, remove photo location/camera data (EXIF), AVIF output and PDF to JPG.
+
+## How paying works (no accounts, no database)
+- A Stripe Payment Link (Stripe hosts the checkout).
+- After paying, Stripe sends the buyer back to /pro/thanks/. A tiny Cloudflare Worker (same project, /api/* only) checks the payment with Stripe and returns a **Pro key**: a signed token holding the Stripe subscription.
+- The key is saved in the browser and shown once ("save this key"). On a new device, paste the key to unlock.
+- Once a day the Worker re-checks that the subscription is still active, so a cancelled plan stops working.
+- "Manage or cancel" is Stripe's own customer portal link.
+- Secrets (Stripe key, signing key) are set by the owner as Cloudflare secrets, never in the repo.
+
+## Decisions for the owner
+- Price: £3/month, or £19/year, or a one-time £9 (one-time often sells better for small tools)
+- Stripe: a new Stripe account named JPG2PNG (recommended: checkout and bank statements say JPG2PNG, not Clipzy) or a product in Clipzy's account
+
+## Todo
+- [ ] Owner: decisions above, then create the Stripe product, Payment Link (success URL `https://jpg2png.net/pro/thanks/?session_id={CHECKOUT_SESSION_ID}`) and customer portal link
+- [ ] Board: the Pro box on the converter pages, the /pro/ page and the thanks page (approve before building)
+- [ ] Worker: `worker.js` with /api/pro/claim (check the session and return a key) and /api/pro/check (key still active?); wrangler.jsonc `main` + `run_worker_first: ["/api/*"]`
+- [ ] js/pro.js: holds the key, unlocks the Pro limits and features, "Enter Pro key" box
+- [ ] Free limits in js/convert.js (10 files, 25 MB) with a friendly "Go Pro" note when someone goes over
+- [ ] Pro features, one at a time: bulk resize + rename, remove EXIF, AVIF, PDF to JPG
+- [ ] /pro/ page (what you get, price, FAQ) + link from every page; add to the sitemap
+- [ ] Test with Stripe test mode end to end (buy, key, new device, cancel → locked)
+- [ ] Owner: add the Stripe and signing secrets in Cloudflare, switch the link to live mode, push
