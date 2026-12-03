@@ -469,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     // Add reset functionality when clicking on the upload area after conversion
     const uploadArea = document.getElementById('uploadArea');
+    if (!uploadArea) return; // the home page has no #uploadArea: this used to throw on every load
     let isConverted = false;
     
     const originalConvertImages = ImageConverter.prototype.convertImages;

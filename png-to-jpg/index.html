@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG to JPG Converter – Convert PNG to JPEG Free Online | JPG2PNG</title>
+    <meta name="description" content="Turn PNG images into smaller JPG files. Transparent areas become white. Choose the quality, convert many at once and download them as a ZIP.">
+    <link rel="canonical" href="https://jpg2png.net/png-to-jpg/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jpg2png.net/png-to-jpg/">
+    <meta property="og:title" content="PNG to JPG Converter – Convert PNG to JPEG Free Online">
+    <meta property="og:description" content="Turn PNG images into smaller JPG files. Transparent areas become white. Choose the quality, convert many at once and download them as a ZIP.">
+    <meta property="og:site_name" content="JPG2PNG">
+    <meta name="theme-color" content="#007bff">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PNG to JPG Converter","url":"https://jpg2png.net/png-to-jpg/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why convert PNG to JPG?","acceptedAnswer":{"@type":"Answer","text":"JPG files are usually much smaller than PNG for photos, so they upload, email and load faster."}},{"@type":"Question","name":"What happens to transparency?","acceptedAnswer":{"@type":"Answer","text":"JPG has no transparency, so transparent parts are filled with white."}},{"@type":"Question","name":"Which quality should I pick?","acceptedAnswer":{"@type":"Answer","text":"80–90% looks the same as the original for most photos and saves a lot of space."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JPG2PNG","item":"https://jpg2png.net/"},{"@type":"ListItem","position":2,"name":"PNG to JPG Converter","item":"https://jpg2png.net/png-to-jpg/"}]}</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <script>window.CONVERT = {"to":"jpg","accept":".png","fromLabel":"PNG","quality":true};</script>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent" class="cookie-banner" style="display: none;">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h4>🍪 Cookie Notice</h4>
+                <p>We use cookies to improve your experience and show personalized ads through Google AdSense. We also use Google Analytics to understand how you use our site.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button id="acceptCookies" class="btn btn-primary">Accept All</button>
+                <button id="declineCookies" class="btn btn-secondary">Decline</button>
+                <button id="cookieSettings" class="btn btn-link">Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieModal" class="cookie-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cookie Settings</h3>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cookie-category">
+                    <h4>Essential Cookies</h4>
+                    <p>Required for the website to function properly. Cannot be disabled.</p>
+                    <label class="switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="cookie-category">
+                    <h4>Analytics Cookies (Google Analytics)</h4>
+                    <p>Help us understand how visitors interact with our website.</p>
+                    <label class="switch">
+                        <input type="checkbox" id="analyticsCookies">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="cookie-category">
+                    <h4>Advertising Cookies (Google AdSense)</h4>
+                    <p>Used to show personalized advertisements based on your interests.</p>
+                    <label class="switch">
+                        <input type="checkbox" id="advertisingCookies">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+                <a href="/privacy-policy.html" class="btn btn-link">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+    <main>
+        <section class="hero page-hero">
+            <a href="/"><img src="/images/logo.svg" alt="JPG2PNG home" class="hero-logo small"></a>
+            <nav class="breadcrumb"><a href="/">JPG2PNG</a> › PNG to JPG Converter</nav>
+            <h1>PNG to JPG Converter</h1>
+            <p>Turn PNG images into smaller JPG files. Transparent areas become white. Choose the quality, convert many at once and download them as a ZIP.</p>
+        </section>
+
+        <section class="converter">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h2>Upload PNG files</h2>
+                <p>Drag and drop your files here, or click to choose them</p>
+                <button class="upload-btn" id="uploadBtn">Choose files</button>
+                <input type="file" id="fileInput" accept=".png" multiple hidden>
+                <div class="file-info"><small>.png • up to 25 MB each • stays on your device</small></div>
+            </div>
+            <p class="convert-message" id="message" hidden></p>
+
+            <div class="selected-files" id="selectedFiles" hidden>
+                <h3>Selected files</h3>
+                <div class="files-grid" id="filesGrid"></div>
+            </div>
+
+            <div class="conversion-options" id="conversionOptions" hidden>
+                <div class="quality-selector">
+                    <label for="quality">Quality:</label>
+                    <input type="range" id="quality" min="10" max="100" value="90">
+                    <span id="qualityValue">90%</span>
+                </div>
+                <button class="convert-btn" id="convertBtn">Convert to JPG</button>
+            </div>
+
+            <div class="progress" id="progress" hidden>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <p id="progressText">Converting…</p>
+            </div>
+
+            <div class="results" id="results" hidden>
+                <h3>Done</h3>
+                <div class="results-list" id="resultsList"></div>
+                <button class="download-all-btn" id="downloadAllBtn" hidden>Download all as ZIP</button>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2>How to use the PNG to JPG converter</h2>
+            <ol class="steps">
+                <li>Choose or drop your PNG files above.</li>
+                <li>Pick the quality, then click <strong>Convert to JPG</strong>.</li>
+                <li>Download each file, or all of them as a ZIP.</li>
+            </ol>
+            <h2>Questions</h2>
+            <h3>Why convert PNG to JPG?</h3>
+            <p>JPG files are usually much smaller than PNG for photos, so they upload, email and load faster.</p>
+            <h3>What happens to transparency?</h3>
+            <p>JPG has no transparency, so transparent parts are filled with white.</p>
+            <h3>Which quality should I pick?</h3>
+            <p>80–90% looks the same as the original for most photos and saves a lot of space.</p>
+        </section>
+
+        <section class="about more-converters">
+            <h2>More free converters</h2>
+            <div class="pair-links">
+                <a href="/">JPG to PNG</a>
+                <a href="/heic-to-jpg/">HEIC to JPG</a>
+                <a href="/heic-to-png/">HEIC to PNG</a>
+                <a href="/webp-to-jpg/">WebP to JPG</a>
+                <a href="/webp-to-png/">WebP to PNG</a>
+                <a href="/jpg-to-webp/">JPG to WebP</a>
+                <a href="/png-to-webp/">PNG to WebP</a>
+                <a href="/jpg-to-pdf/">JPG to PDF</a>
+                <a href="/compress-image/">Compress images</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 JPG2PNG. Free online image converter.</p>
+            <div class="footer-links">
+                <a href="/privacy-policy.html">Privacy Policy</a>
+                <a href="/terms-of-service.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/convert.js"></script>
+    <script src="/js/cookies.js"></script>
+</body>
+</html>
