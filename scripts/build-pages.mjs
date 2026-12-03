@@ -215,6 +215,7 @@ ${p.faq.map(([q, a]) => `            <h3>${q}</h3>\n            <p>${a}</p>`).jo
         <div class="footer-content">
             <p>&copy; 2026 JPG2PNG. Free online image converter.</p>
             <div class="footer-links">
+                <a href="/blog/">Blog</a>
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="/terms-of-service.html">Terms of Service</a>
             </div>
@@ -251,9 +252,12 @@ fs.writeFileSync('index.html', index);
 
 // Sitemap
 const urls = [['/', '1.0'], ...PAGES.map((p) => [`/${p.slug}/`, '0.9']), ['/privacy-policy.html', '0.3'], ['/terms-of-service.html', '0.3']];
+// Keep the blog's entries (scripts/build-blog.mjs writes them between two markers)
+const oldSitemap = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
+const blogEntries = oldSitemap.includes('<!-- blog:start -->') ? '    ' + oldSitemap.slice(oldSitemap.indexOf('<!-- blog:start -->'), oldSitemap.indexOf('<!-- blog:end -->') + 17) + '\n' : '';
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `    <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
-</urlset>
+${blogEntries}</urlset>
 `);
 console.log(`Built ${PAGES.length} pages, home links and sitemap (${urls.length} URLs)`);
