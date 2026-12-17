@@ -224,3 +224,17 @@ jpg2png/
 - [ ] /pro/ page (what you get, price, FAQ) + link from every page; add to the sitemap
 - [ ] Test with Stripe test mode end to end (buy, key, new device, cancel → locked)
 - [ ] Owner: add the Stripe and signing secrets in Cloudflare, switch the link to live mode, push
+
+## Plan: 3 more blog articles (17 Dec 2026), approved 17 Dec
+Each aims at a common search and links to the matching converter. Same style as "HEIC vs JPG": plain English, about 900–1,100 words.
+1. [x] **PNG vs JPG: Which Image Format Should You Use?** ("png vs jpg"): what each is for, transparency, file size, quality, a quick "which one" table. Tools: /png-to-jpg/, home (JPG to PNG)
+2. [x] **What Is a WebP File, and How Do You Convert It to JPG or PNG?** ("webp to jpg", "what is webp"): why sites use WebP, why some apps won't open it, how to convert. Tools: /webp-to-jpg/, /webp-to-png/, /jpg-to-webp/
+3. [x] **How to Reduce Image File Size Without Losing Quality** ("reduce image size", "compress image"): resize first, the right format, compression level, email/upload limits. Tools: /compress-image/, /jpg-to-webp/
+- [x] Build, check pages (links, one H1, description, phone layout), commit only the blog files; owner reads, then pushes
+
+### Review: 3 more articles (17 Dec 2026)
+- New in `blog/posts/`: `png-vs-jpg.html`, `what-is-a-webp-file.html`, `reduce-image-file-size.html` (about 800–900 words each), each with its own Google description. Every article links to the matching converters and to the other new articles.
+- Built: 4 articles; blog home, sitemap and the "More articles" list on "HEIC vs JPG" updated.
+- Checked at phone size: one H1, canonical, BlogPosting schema, no broken links, no sideways scroll, no errors. Compressor wording matches the tool (quality + maximum width, shows how much you saved).
+- No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
+- Owner: read the articles, then push.

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Reduce Image File Size Without Losing Quality | JPG2PNG</title>
+    <meta property="og:site_name" content="JPG2PNG">
+    <meta name="theme-color" content="#007bff">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+    <meta name="description" content="How to make an image smaller without it looking worse: resize first, pick the right format, choose a sensible compression level and meet upload limits.">
+    <link rel="canonical" href="https://jpg2png.net/blog/reduce-image-file-size/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jpg2png.net/blog/reduce-image-file-size/">
+    <meta property="og:title" content="How to Reduce Image File Size Without Losing Quality">
+    <meta property="og:description" content="How to make an image smaller without it looking worse: resize first, pick the right format, choose a sensible compression level and meet upload limits.">
+    <meta property="og:site_name" content="JPG2PNG">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Reduce Image File Size Without Losing Quality","description":"How to make an image smaller without it looking worse: resize first, pick the right format, choose a sensible compression level and meet upload limits.","datePublished":"2026-12-17","dateModified":"2026-12-17","url":"https://jpg2png.net/blog/reduce-image-file-size/","mainEntityOfPage":"https://jpg2png.net/blog/reduce-image-file-size/","author":{"@type":"Organization","name":"JPG2PNG","url":"https://jpg2png.net/"},"publisher":{"@type":"Organization","name":"JPG2PNG","url":"https://jpg2png.net/"}}</script>
+    <style>
+.blog-wrap{max-width:760px;margin:0 auto;padding:1rem 16px 2rem;line-height:1.7;box-sizing:border-box}
+.blog-wrap h1{font-size:2rem;line-height:1.25;margin:.5rem 0 1rem;text-wrap:balance}
+.blog-wrap h2{font-size:1.4rem;margin:2rem 0 .75rem;line-height:1.3}
+.blog-wrap h3{font-size:1.1rem;margin:1.5rem 0 .5rem}
+.blog-wrap p,.blog-wrap ul,.blog-wrap ol{margin:0 0 1rem}
+.blog-wrap ul,.blog-wrap ol{padding-left:1.4rem}
+.blog-wrap li{margin-bottom:.35rem}
+.blog-wrap img{max-width:100%;height:auto;border-radius:8px;display:block;margin:1rem auto}
+.blog-wrap a{color:#007bff}
+.blog-wrap code{font-size:.9em;padding:.1em .35em;border-radius:4px;background:rgba(127,127,127,.15);word-break:break-word}
+.blog-wrap .table-wrap{overflow-x:auto;margin:0 0 1.25rem}
+.blog-wrap table{border-collapse:collapse;width:100%;min-width:420px}
+.blog-wrap th,.blog-wrap td{border:1px solid rgba(127,127,127,.35);padding:.5rem .75rem;text-align:left;vertical-align:top}
+.blog-wrap th[align=right],.blog-wrap td[align=right]{text-align:right}
+.blog-crumb,.blog-date{font-size:.9rem;opacity:.75}
+.blog-crumb a{color:inherit}
+.blog-cta{margin:2rem 0;padding:1.25rem;border:2px solid #007bff;border-radius:10px;text-align:center}
+.blog-cta a{display:inline-block;margin-top:.5rem;padding:.6rem 1.2rem;border-radius:6px;background:#007bff;color:#fff;text-decoration:none;font-weight:700}
+.blog-list{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem}
+.blog-list li{padding:1rem;border:1px solid rgba(127,127,127,.3);border-radius:10px}
+.blog-list h2{margin:.25rem 0 .5rem;font-size:1.25rem}
+.blog-list p{margin:0}
+.blog-list img{margin:0 0 .75rem;aspect-ratio:16/9;object-fit:cover;width:100%}
+@media (max-width:600px){.blog-wrap h1{font-size:1.5rem}.blog-wrap h2{font-size:1.25rem}}
+</style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent" class="cookie-banner" style="display: none;">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h4>🍪 Cookie Notice</h4>
+                <p>We use cookies to improve your experience and show personalized ads through Google AdSense. We also use Google Analytics to understand how you use our site.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button id="acceptCookies" class="btn btn-primary">Accept All</button>
+                <button id="declineCookies" class="btn btn-secondary">Decline</button>
+                <button id="cookieSettings" class="btn btn-link">Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieModal" class="cookie-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cookie Settings</h3>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cookie-category">
+                    <h4>Essential Cookies</h4>
+                    <p>Required for the website to function properly. Cannot be disabled.</p>
+                    <label class="switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="cookie-category">
+                    <h4>Analytics Cookies (Google Analytics)</h4>
+                    <p>Help us understand how visitors interact with our website.</p>
+                    <label class="switch">
+                        <input type="checkbox" id="analyticsCookies">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="cookie-category">
+                    <h4>Advertising Cookies (Google AdSense)</h4>
+                    <p>Used to show personalized advertisements based on your interests.</p>
+                    <label class="switch">
+                        <input type="checkbox" id="advertisingCookies">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+                <a href="/privacy-policy.html" class="btn btn-link">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+    <main>
+<a href="/"><img src="/images/logo.svg" alt="JPG2PNG home" class="hero-logo small" style="display:block;margin:1rem auto 0"></a>
+        <article class="blog-wrap">
+            <nav class="blog-crumb"><a href="/">JPG2PNG</a> › <a href="/blog/">Blog</a></nav>
+            <p class="blog-date">17 December 2026</p>
+<h1>How to Reduce Image File Size Without Losing Quality</h1>
+<p>An upload form says your photo is too big, an email bounces, or your website is slow because of heavy images. The good news is that most photos can be made several times smaller with no difference you'd notice. It comes down to three things: the image's dimensions, its format and how much it's compressed. Here's how to get each one right.</p>
+
+<h2>Why are photos so big?</h2>
+<p>Modern phones take photos of 12 megapixels or more, often around 4,000 pixels wide. That's far more detail than you need to view a photo on a screen, attach it to an email or put it on a website. A typical phone photo is 2–5 MB, and some are much larger. Most of that size can go without anyone noticing.</p>
+
+<h2>Step 1: Resize it to the size you need</h2>
+<p>Reducing the width and height in pixels is the single biggest saving, and it's the step people most often skip. Halving the width and height makes the image a quarter of the pixels, so the file shrinks dramatically.</p>
+<p>Rough guide to sensible widths:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Where it's going</th><th>Width</th></tr></thead>
+<tbody>
+<tr><td>Full-width image on a website</td><td>1,600–2,000 px</td></tr>
+<tr><td>Image inside a blog post or product page</td><td>800–1,200 px</td></tr>
+<tr><td>Email attachment or messaging</td><td>1,200–1,600 px</td></tr>
+<tr><td>Profile picture or thumbnail</td><td>300–500 px</td></tr>
+<tr><td>Printing</td><td>Keep the original size</td></tr>
+</tbody>
+</table></div>
+<p>Making an image smaller in pixels doesn't make it look worse at the size it's shown. A 4,000-pixel photo displayed in an 800-pixel space just wastes download time.</p>
+
+<h2>Step 2: Use the right format</h2>
+<p>The format can matter as much as the dimensions:</p>
+<ul>
+<li><b>Photos saved as PNG</b> are often several times larger than they need to be. Converting them to JPG (<a href="/png-to-jpg/">PNG to JPG</a>) can cut the size by 70–90%.</li>
+<li><b>Photos for websites</b> can be smaller still as WebP (<a href="/jpg-to-webp/">JPG to WebP</a>), typically around a quarter to a third smaller than JPG at the same quality.</li>
+<li><b>Logos, icons and screenshots</b> should stay PNG, which keeps text and edges sharp.</li>
+</ul>
+<p>Not sure which is which? See <a href="/blog/png-vs-jpg/">PNG vs JPG: which format should you use?</a></p>
+
+<h2>Step 3: Choose a sensible compression level</h2>
+<p>JPG and WebP let you choose a quality setting, usually from 0 to 100. Higher quality means a bigger file. The trick is that the top end adds a lot of size for very little visible improvement:</p>
+<ul>
+<li><b>90–100:</b> very large files, almost never necessary.</li>
+<li><b>75–85:</b> the sweet spot for most photos. Looks the same as the original on screen at a much smaller size.</li>
+<li><b>60–70:</b> fine for thumbnails and quick previews. You may notice softness when zoomed in.</li>
+<li><b>Below 50:</b> blocky marks start to appear, especially around edges and in skies.</li>
+</ul>
+<p>The <a href="/compress-image/">image compressor</a> lets you pick a quality and a maximum width, and shows how much you saved, so it can resize and compress in one go.</p>
+
+<h2>Step 4: Check the result</h2>
+<p>Open the compressed image at the size it will actually be shown and compare it with the original. If you can't tell them apart, you're done. If it looks soft or blotchy, go back one step on quality.</p>
+
+<h2>Common size limits</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>Typical limit</th></tr></thead>
+<tbody>
+<tr><td>Gmail attachments</td><td>25 MB per email</td></tr>
+<tr><td>Outlook.com attachments</td><td>20 MB per email</td></tr>
+<tr><td>Job and government forms</td><td>Often 1–5 MB per file</td></tr>
+<tr><td>Website images</td><td>Aim for under 200 KB each where you can</td></tr>
+</tbody>
+</table></div>
+<p>Limits change, so check the form or service you're using. If a form asks for a JPG under 2 MB, resizing to about 1,600 px wide at quality 80 will almost always get you there.</p>
+
+<h2>What "without losing quality" really means</h2>
+<p>Strictly speaking, lossy compression always removes some information. The aim is to remove only what nobody will notice at the size the image is shown. Two habits help:</p>
+<ul>
+<li><b>Keep your original.</b> Always compress a copy, so you can go back to full quality for printing or editing.</li>
+<li><b>Don't re-compress over and over.</b> Each save of a JPG loses a little more. Start from the original each time.</li>
+</ul>
+
+<h2>For website owners</h2>
+<p>Heavy images are one of the most common reasons websites are slow on phones. A quick routine for every image you upload:</p>
+<ol>
+<li>Resize to the largest width it will be shown at.</li>
+<li>Convert photos to WebP (keep a JPG copy).</li>
+<li>Compress at around quality 80.</li>
+<li>Give the file a clear name, such as <code>blue-front-door.webp</code>, and add alt text when you upload it.</li>
+</ol>
+<p>Google's free PageSpeed Insights tool will tell you if any images on a page are still too large.</p>
+
+<h2>In short</h2>
+<p>Resize first, use JPG or WebP for photos and PNG for graphics, and compress at around 75–85% quality. Most photos end up a fraction of their original size and look exactly the same.</p>
+            <div class="blog-cta"><strong>Free, private and right in your browser</strong><br><a href="/compress-image/">Compress an image</a></div>
+            <h2>More articles</h2>
+            <ul><li><a href="/blog/png-vs-jpg/">PNG vs JPG: Which Image Format Should You Use?</a></li><li><a href="/blog/what-is-a-webp-file/">What Is a WebP File, and How Do You Convert It to JPG or PNG?</a></li><li><a href="/blog/heic-vs-jpg/">HEIC vs JPG: Why Your iPhone Photos Won't Open (and How to Fix It)</a></li></ul>
+            <p><a href="/blog/">← All articles</a></p>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 JPG2PNG. Free online image converter.</p>
+            <div class="footer-links">
+                <a href="/blog/">Blog</a>
+                <a href="/privacy-policy.html">Privacy Policy</a>
+                <a href="/terms-of-service.html">Terms of Service</a>
+            </div>
+            <p class="sister-sites">More free tools: <a href="https://whatsmytools.org/">WhatsMyTools</a> · <a href="https://unit-converters.org/">Unit converters</a></p>
+        </div>
+    </footer>
+    <script src="/js/cookies.js"></script>
+</body>
+</html>
