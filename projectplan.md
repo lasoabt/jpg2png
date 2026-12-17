@@ -238,3 +238,31 @@ Each aims at a common search and links to the matching converter. Same style as 
 - Checked at phone size: one H1, canonical, BlogPosting schema, no broken links, no sideways scroll, no errors. Compressor wording matches the tool (quality + maximum width, shows how much you saved).
 - No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
 - Owner: read the articles, then push.
+
+# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A done)
+
+## What Search Console shows (last 16 months)
+- 5 clicks, 203 impressions. Google only shows the home page (plus terms and privacy). None of the converter pages or blog articles has appeared yet, because they only went live on 3 Dec.
+- Most searches are "jpg2png" (92 impressions, position 24) and "jpg2png.com official website". jpg2png.com is a different, older site, so we shouldn't chase its name; we just make it obvious that this is JPG2PNG.net.
+- Problems found: the home page has **no H1**; its title is 104 characters and the description 300+ with an emoji, "#1" and "2026"; http://jpg2png.net shows the page instead of redirecting to https (Google counted both).
+
+## Owner (no code)
+- [ ] Cloudflare: SSL/TLS > Edge Certificates > turn on **Always Use HTTPS** (fixes the http:// duplicate)
+- [ ] Search Console: Sitemaps > resubmit sitemap.xml; URL inspection > Request indexing for the home page, png-to-jpg, heic-to-jpg, jpg-to-pdf, webp-to-png, compress-image and the 3 newest blog articles
+
+## A. Home page quick fixes
+- [x] Add one H1: "JPG to PNG Converter: Free and Private"
+- [x] Shorter title (about 55 characters, ending "| JPG2PNG.net") and a plain description (about 150 characters, no emoji/#1/year); og and twitter tags to match
+- [x] Use "JPG2PNG.net" as the name in the logo alt text and structured data, so people know which site this is
+
+## B. Guides on the 5 converters with the most searches
+- [ ] heic-to-jpg, jpg-to-pdf, png-to-jpg, webp-to-png, compress-image: a short guide under the tool (when to use it, step by step, quality and file-size tips, phone and desktop notes) plus an FAQ and links to the matching blog articles, like WhatsMyTools step B
+- [ ] Check desktop + phone (one H1, no errors, no sideways scroll); commit only these files; owner pushes; I check it's live
+
+## C. Recheck
+- [ ] Search Console in mid-January 2027: are the converter pages indexed, and which searches are they appearing for? Then decide the next pages
+
+### Review: step A (17 Dec 2026)
+- Home page: added the H1 "JPG to PNG Converter: Free and Private" under the logo (same pattern as the converter pages). Title is now 56 characters, "JPG to PNG Converter: Free, Private, Batch | JPG2PNG.net". The description is now 145 characters, with no emoji, "#1", year or "used by millions". og and twitter tags match.
+- Name "JPG2PNG.net" in the logo alt text and structured data, in all converter page titles, in og:site_name and in the breadcrumb data. The converter-page change went into scripts/build-pages.mjs, so rebuilding keeps it; the blog was rebuilt to match.
+- Checked all 17 sitemap pages on desktop + phone: one H1 each, valid structured data, no sideways scroll, no errors.

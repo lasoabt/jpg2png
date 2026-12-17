@@ -116,7 +116,7 @@ function page(p) {
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'JPG2PNG', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.h1, item: url }] },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'JPG2PNG.net', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.h1, item: url }] },
   ];
   const outLabel = p.to === 'compress' ? 'smaller images' : p.to.toUpperCase();
   return `<!DOCTYPE html>
@@ -124,14 +124,14 @@ function page(p) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(p.title)} | JPG2PNG</title>
+    <title>${esc(p.title)} | JPG2PNG.net</title>
     <meta name="description" content="${esc(p.intro)}">
     <link rel="canonical" href="${url}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${esc(p.title)}">
     <meta property="og:description" content="${esc(p.intro)}">
-    <meta property="og:site_name" content="JPG2PNG">
+    <meta property="og:site_name" content="JPG2PNG.net">
     <meta name="theme-color" content="#007bff">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/styles.css">
