@@ -987,6 +987,8 @@ footer {
 .breadcrumb a, .pair-links a { color: #007bff; text-decoration: none; }
 .convert-message { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 6px; background: #fff3cd; color: #664d03; }
 .steps { margin: 0 0 1.5rem 1.25rem; color: #666; }
+.about > ul { margin: 0 0 1.5rem 1.25rem; color: #666; line-height: 1.7; }
+.about > ul li { margin-bottom: 0.4rem; }
 .pair-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pair-links a { padding: 0.4rem 0.9rem; border: 1px solid #cfe2ff; border-radius: 999px; background: #f1f6ff; font-weight: 600; }
 .pair-links a:hover { background: #007bff; color: #fff; }

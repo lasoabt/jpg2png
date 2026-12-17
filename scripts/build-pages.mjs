@@ -101,6 +101,107 @@ const PAGES = [
   },
 ];
 
+// Longer guides and extra questions for the most-searched pages (SEO step B, 17 Dec 2026).
+// The guide goes between "How to use" and "Questions"; extra questions are added to the FAQ (and its structured data).
+const EXTRA = {
+  'heic-to-jpg': {
+    guide: `
+            <h2>Why can't I open HEIC photos?</h2>
+            <p>Since iOS 11, iPhones save photos as HEIC to save space: about half the size of a JPG at the same quality. Macs and iPhones open them without trouble, but many Windows PCs, older Android phones, websites and online forms don't. Converting to JPG gives you a file that opens everywhere.</p>
+            <h2>Convert HEIC to JPG on Windows, Mac or phone</h2>
+            <ul>
+                <li><strong>Any device:</strong> use the converter above. It works in Chrome, Edge, Firefox and Safari, on computers and phones, with no app to install.</li>
+                <li><strong>Mac:</strong> you can also open the photo in Preview and choose File → Export → JPEG.</li>
+                <li><strong>iPhone:</strong> photos you share by email or AirDrop to a non-Apple device are often converted automatically. To stop new photos being saved as HEIC, see the questions below.</li>
+            </ul>
+            <h2>Tips for the best result</h2>
+            <ul>
+                <li>Use 90% quality to keep photos looking the same as the original; 80% is fine for sharing and saves more space.</li>
+                <li>The JPG will be larger than the HEIC. That's normal: HEIC is simply more efficient.</li>
+                <li>Converting also removes hidden details such as the GPS location, which is handy before posting photos online.</li>
+            </ul>
+            <p>More detail: <a href="/blog/heic-vs-jpg/">HEIC vs JPG: which should you use?</a></p>`,
+    faq: [
+      ['Why is the JPG bigger than the HEIC file?', 'HEIC compresses photos about twice as well as JPG, so the same photo takes more space as a JPG. Lower the quality slightly if size matters.'],
+      ['Can I convert HEIC to JPG on Windows without an app?', 'Yes. Open this page in your browser, add the photos and download the JPGs. Nothing needs installing.'],
+    ],
+  },
+  'jpg-to-pdf': {
+    guide: `
+            <h2>When to turn images into a PDF</h2>
+            <p>Many forms, employers and offices ask for one PDF rather than a pile of photos: receipts for expenses, scanned ID or proof of address, signed pages, homework or a portfolio. A PDF keeps the pages in order and opens the same on every device.</p>
+            <h2>How to get a neat PDF</h2>
+            <ul>
+                <li><strong>Order:</strong> add the images in the order you want the pages. Each image becomes one page.</li>
+                <li><strong>Page size:</strong> every page is the size of its picture, so nothing is cropped or stretched.</li>
+                <li><strong>Photos of documents:</strong> take them flat, in good light, and crop the edges on your phone first for a cleaner result.</li>
+                <li><strong>File size:</strong> if the PDF is too big to email or upload, shrink the photos with the <a href="/compress-image/">image compressor</a> first, then make the PDF.</li>
+            </ul>
+            <h2>Private by design</h2>
+            <p>ID documents, bank statements and medical letters shouldn't be uploaded to random websites. This tool builds the PDF in your browser, so your files never leave your device.</p>`,
+    faq: [
+      ['How do I combine several JPGs into one PDF?', 'Add all the images at once (or one after another), then click Make PDF. You get one PDF with a page for each image.'],
+      ['How can I make the PDF smaller?', 'Compress the images first with the image compressor, using a maximum width of 1920 or 1280 px, then turn them into a PDF.'],
+    ],
+  },
+  'png-to-jpg': {
+    guide: `
+            <h2>PNG or JPG: which do you need?</h2>
+            <p>PNG keeps every pixel exactly and supports transparency, which makes it ideal for logos, screenshots and graphics. JPG is made for photos and is usually several times smaller. If a website says your image is too large, or a photo saved as PNG is taking up lots of space, converting to JPG is the quickest fix.</p>
+            <h2>What changes when you convert</h2>
+            <ul>
+                <li><strong>Size:</strong> photos often shrink by 70–90%. Screenshots with lots of text shrink less, and may look slightly softer.</li>
+                <li><strong>Transparency:</strong> transparent areas become white, because JPG can't store transparency. Keep logos as PNG, or use <a href="/png-to-webp/">PNG to WebP</a> for small files with transparency.</li>
+                <li><strong>Quality:</strong> 90% looks identical for almost every photo; 75–80% is a good choice for websites.</li>
+            </ul>
+            <p>More detail: <a href="/blog/png-vs-jpg/">PNG vs JPG: what's the difference?</a></p>`,
+    faq: [
+      ['Does converting PNG to JPG lose quality?', 'A little, but at 85–90% quality the difference is invisible for photos. Sharp text and line art show it more, so keep those as PNG.'],
+      ['How do I convert PNG to JPG on a phone?', 'Open this page on your phone, choose the images from your gallery, convert and download. It works on iPhone and Android.'],
+    ],
+  },
+  'webp-to-png': {
+    guide: `
+            <h2>Why convert WebP to PNG?</h2>
+            <p>Websites use WebP because it's small, so images you save from the web often end up as .webp files. Some programs, older photo editors and upload forms don't accept them. PNG opens everywhere and, unlike JPG, keeps transparent backgrounds, so it's the best choice for logos, icons, stickers and anything you want to edit.</p>
+            <h2>WebP to PNG or WebP to JPG?</h2>
+            <ul>
+                <li><strong>PNG:</strong> keeps transparency and every pixel. Files are bigger. Best for graphics and editing.</li>
+                <li><strong>JPG:</strong> much smaller, no transparency. Best for photos you just want to share. Use the <a href="/webp-to-jpg/">WebP to JPG converter</a>.</li>
+            </ul>
+            <h2>Tips</h2>
+            <ul>
+                <li>Expect the PNG to be larger than the WebP, often several times. That's normal.</li>
+                <li>Only convert images you have the right to use. Saving an image from a website doesn't give you permission to reuse it.</li>
+            </ul>
+            <p>More detail: <a href="/blog/what-is-a-webp-file/">What is a WebP file, and how do you open it?</a></p>`,
+    faq: [
+      ['Why does my image save as WebP?', 'The website served it in WebP to load faster. Your browser saves it in the format it received.'],
+      ['Why is the PNG so much bigger?', 'PNG stores every pixel without lossy compression, while WebP is designed to be small. The picture looks the same.'],
+    ],
+  },
+  'compress-image': {
+    guide: `
+            <h2>How much can you shrink an image?</h2>
+            <p>A photo straight from a phone is often 3–6 MB. With quality around 70% and a maximum width of 1920 px, it typically drops to a few hundred KB and still looks sharp on screen. Most of the saving comes from the size: few screens need more than 1920 px across.</p>
+            <h2>Good settings for common jobs</h2>
+            <ul>
+                <li><strong>Email and messaging:</strong> 1280 px wide, quality 70%.</li>
+                <li><strong>Websites and blogs:</strong> 1920 px for full-width pictures, 1280 px or less for images in text, quality 70–80%.</li>
+                <li><strong>Online forms with a size limit</strong> (often 1–2 MB): 1920 px, quality 70%. If it's still too big, try 1280 px.</li>
+                <li><strong>Printing:</strong> keep the original size and use 90% quality, or don't compress at all.</li>
+            </ul>
+            <h2>What happens to the format</h2>
+            <p>JPG files stay JPG. PNG and WebP files are saved as WebP, which keeps transparency and is far smaller than PNG. If you need a JPG, use <a href="/png-to-jpg/">PNG to JPG</a> instead.</p>
+            <p>More detail: <a href="/blog/reduce-image-file-size/">How to reduce image file size without losing quality</a></p>`,
+    faq: [
+      ['How do I reduce an image to under 1 MB?', 'Choose a maximum width of 1920 px and 70% quality. For most photos that gives a file well under 1 MB.'],
+      ['Does compressing remove location data?', 'Yes. The image is redrawn and saved again, so hidden details like GPS location and camera info are not kept.'],
+    ],
+  },
+};
+for (const p of PAGES) if (EXTRA[p.slug]) { p.guide = EXTRA[p.slug].guide; p.faq = [...p.faq, ...EXTRA[p.slug].faq]; }
+
 const home = fs.readFileSync('index.html', 'utf8');
 const cookieBlock = home.slice(home.indexOf('<!-- Cookie Consent Banner -->'), home.indexOf('<main>'))
   .replaceAll('href="privacy-policy.html"', 'href="/privacy-policy.html"');
@@ -198,7 +299,7 @@ ${p.quality ? `                <div class="quality-selector">
                 <li>Choose or drop your ${p.from} files above.</li>
                 <li>${p.quality ? 'Pick the quality, then click' : 'Click'} <strong>${p.to === 'pdf' ? 'Make PDF' : p.to === 'compress' ? 'Compress' : 'Convert to ' + outLabel}</strong>.</li>
                 <li>Download each file, or all of them as a ZIP.</li>
-            </ol>
+            </ol>${p.guide || ''}
             <h2>Questions</h2>
 ${p.faq.map(([q, a]) => `            <h3>${q}</h3>\n            <p>${a}</p>`).join('\n')}
         </section>

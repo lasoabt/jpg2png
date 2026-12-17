@@ -15,7 +15,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/styles.css">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://jpg2png.net/compress-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does it make images smaller?","acceptedAnswer":{"@type":"Answer","text":"It saves the picture again at the quality you choose, and can shrink very large pictures to a maximum width."}},{"@type":"Question","name":"What format do I get?","acceptedAnswer":{"@type":"Answer","text":"JPG stays JPG. PNG and WebP become WebP, which keeps transparency and is much smaller."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Compression runs in your browser; nothing leaves your device."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does it make images smaller?","acceptedAnswer":{"@type":"Answer","text":"It saves the picture again at the quality you choose, and can shrink very large pictures to a maximum width."}},{"@type":"Question","name":"What format do I get?","acceptedAnswer":{"@type":"Answer","text":"JPG stays JPG. PNG and WebP become WebP, which keeps transparency and is much smaller."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Compression runs in your browser; nothing leaves your device."}},{"@type":"Question","name":"How do I reduce an image to under 1 MB?","acceptedAnswer":{"@type":"Answer","text":"Choose a maximum width of 1920 px and 70% quality. For most photos that gives a file well under 1 MB."}},{"@type":"Question","name":"Does compressing remove location data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The image is redrawn and saved again, so hidden details like GPS location and camera info are not kept."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JPG2PNG.net","item":"https://jpg2png.net/"},{"@type":"ListItem","position":2,"name":"Image Compressor","item":"https://jpg2png.net/compress-image/"}]}</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     
@@ -133,6 +133,18 @@
                 <li>Pick the quality, then click <strong>Compress</strong>.</li>
                 <li>Download each file, or all of them as a ZIP.</li>
             </ol>
+            <h2>How much can you shrink an image?</h2>
+            <p>A photo straight from a phone is often 3–6 MB. With quality around 70% and a maximum width of 1920 px, it typically drops to a few hundred KB and still looks sharp on screen. Most of the saving comes from the size: few screens need more than 1920 px across.</p>
+            <h2>Good settings for common jobs</h2>
+            <ul>
+                <li><strong>Email and messaging:</strong> 1280 px wide, quality 70%.</li>
+                <li><strong>Websites and blogs:</strong> 1920 px for full-width pictures, 1280 px or less for images in text, quality 70–80%.</li>
+                <li><strong>Online forms with a size limit</strong> (often 1–2 MB): 1920 px, quality 70%. If it's still too big, try 1280 px.</li>
+                <li><strong>Printing:</strong> keep the original size and use 90% quality, or don't compress at all.</li>
+            </ul>
+            <h2>What happens to the format</h2>
+            <p>JPG files stay JPG. PNG and WebP files are saved as WebP, which keeps transparency and is far smaller than PNG. If you need a JPG, use <a href="/png-to-jpg/">PNG to JPG</a> instead.</p>
+            <p>More detail: <a href="/blog/reduce-image-file-size/">How to reduce image file size without losing quality</a></p>
             <h2>Questions</h2>
             <h3>How does it make images smaller?</h3>
             <p>It saves the picture again at the quality you choose, and can shrink very large pictures to a maximum width.</p>
@@ -140,6 +152,10 @@
             <p>JPG stays JPG. PNG and WebP become WebP, which keeps transparency and is much smaller.</p>
             <h3>Are my images uploaded?</h3>
             <p>No. Compression runs in your browser; nothing leaves your device.</p>
+            <h3>How do I reduce an image to under 1 MB?</h3>
+            <p>Choose a maximum width of 1920 px and 70% quality. For most photos that gives a file well under 1 MB.</p>
+            <h3>Does compressing remove location data?</h3>
+            <p>Yes. The image is redrawn and saved again, so hidden details like GPS location and camera info are not kept.</p>
         </section>
 
         <section class="about more-converters">

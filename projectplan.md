@@ -239,7 +239,7 @@ Each aims at a common search and links to the matching converter. Same style as 
 - No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
 - Owner: read the articles, then push.
 
-# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A done)
+# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A, B done)
 
 ## What Search Console shows (last 16 months)
 - 5 clicks, 203 impressions. Google only shows the home page (plus terms and privacy). None of the converter pages or blog articles has appeared yet, because they only went live on 3 Dec.
@@ -256,8 +256,8 @@ Each aims at a common search and links to the matching converter. Same style as 
 - [x] Use "JPG2PNG.net" as the name in the logo alt text and structured data, so people know which site this is
 
 ## B. Guides on the 5 converters with the most searches
-- [ ] heic-to-jpg, jpg-to-pdf, png-to-jpg, webp-to-png, compress-image: a short guide under the tool (when to use it, step by step, quality and file-size tips, phone and desktop notes) plus an FAQ and links to the matching blog articles, like WhatsMyTools step B
-- [ ] Check desktop + phone (one H1, no errors, no sideways scroll); commit only these files; owner pushes; I check it's live
+- [x] heic-to-jpg, jpg-to-pdf, png-to-jpg, webp-to-png, compress-image: a short guide under the tool (when to use it, step by step, quality and file-size tips, phone and desktop notes) plus an FAQ and links to the matching blog articles, like WhatsMyTools step B
+- [x] Check desktop + phone (one H1, no errors, no sideways scroll); commit only these files; owner pushes; I check it's live
 
 ## C. Recheck
 - [ ] Search Console in mid-January 2027: are the converter pages indexed, and which searches are they appearing for? Then decide the next pages
@@ -266,3 +266,10 @@ Each aims at a common search and links to the matching converter. Same style as 
 - Home page: added the H1 "JPG to PNG Converter: Free and Private" under the logo (same pattern as the converter pages). Title is now 56 characters, "JPG to PNG Converter: Free, Private, Batch | JPG2PNG.net". The description is now 145 characters, with no emoji, "#1", year or "used by millions". og and twitter tags match.
 - Name "JPG2PNG.net" in the logo alt text and structured data, in all converter page titles, in og:site_name and in the breadcrumb data. The converter-page change went into scripts/build-pages.mjs, so rebuilding keeps it; the blog was rebuilt to match.
 - Checked all 17 sitemap pages on desktop + phone: one H1 each, valid structured data, no sideways scroll, no errors.
+
+### Review: step B (17 Dec 2026)
+- heic-to-jpg, jpg-to-pdf, png-to-jpg, webp-to-png and compress-image each got a guide between "How to use" and "Questions", plus 2 extra FAQ questions (these go into the FAQ structured data automatically). The guides cover why you'd convert, settings that work, what changes (size, transparency, quality), privacy, and a link to the matching blog article.
+- Facts were checked against js/convert.js: 25 MB limit; each PDF page is the size of its picture; compress keeps JPG as JPG and saves PNG/WebP as WebP; redrawing removes GPS/camera data.
+- Done in scripts/build-pages.mjs: a separate EXTRA block, plus one `${p.guide}` line in the template, so the existing page data is untouched. The other 4 converter pages were unchanged.
+- css/styles.css: one rule so bullet lists directly in `.about` are indented like the numbered steps. The home page lists are nested, so it isn't affected (the screenshot is pixel-identical).
+- Checked the 5 pages on desktop + phone: one H1, valid structured data, no broken links, no sideways scroll, no errors.
